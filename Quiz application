@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz Application</title>
+
+<style>
+body{
+    font-family: Arial;
+    background-color: #f2f2f2;
+    text-align: center;
+}
+
+.quiz-container{
+    width: 400px;
+    background: white;
+    padding: 20px;
+    margin: 100px auto;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px gray;
+}
+
+.option{
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    background: #eee;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.option:hover{
+    background: #ddd;
+}
+
+#nextBtn{
+    padding: 10px 20px;
+    background: blue;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="quiz-container">
+<h2 id="question">Question</h2>
+
+<button class="option" onclick="checkAnswer(0)" id="opt0"></button>
+<button class="option" onclick="checkAnswer(1)" id="opt1"></button>
+<button class="option" onclick="checkAnswer(2)" id="opt2"></button>
+<button class="option" onclick="checkAnswer(3)" id="opt3"></button>
+
+<button onclick="nextQuestion()" id="nextBtn">Next</button>
+</div>
+
+<script>
+
+const quizData = [
+{
+question: "What does HTML stand for?",
+options: [
+"Hyper Text Markup Language",
+"High Text Machine Language",
+"Hyperlinks Text Mark Language",
+"Home Tool Markup Language"
+],
+answer: 0
+},
+
+{
+question: "Which language is used for styling web pages?",
+options: ["HTML", "CSS", "Python", "Java"],
+answer: 1
+},
+
+{
+question: "Which language is used for web development?",
+options: ["JavaScript", "C", "C++", "Java"],
+answer: 0
+}
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion(){
+document.getElementById("question").innerText =
+quizData[currentQuestion].question;
+
+for(let i=0;i<4;i++){
+document.getElementById("opt"+i).innerText =
+quizData[currentQuestion].options[i];
+}
+}
+
+function checkAnswer(option){
+if(option === quizData[currentQuestion].answer){
+score++;
+}
+}
+
+function nextQuestion(){
+currentQuestion++;
+
+if(currentQuestion < quizData.length){
+loadQuestion();
+}else{
+document.querySelector(".quiz-container").innerHTML =
+"<h2>Your Score: " + score + "/" + quizData.length + "</h2>";
+}
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
